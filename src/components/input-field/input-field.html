@@ -1,0 +1,15 @@
+<div class="{{ class() }}">
+  <input
+    id="req"
+    class="flex flex-1 bg-blue-50 rounded-xl p-2 border-1"
+    placeholder="Write your text here..."
+    type="text"
+    [(ngModel)]="inputValue"
+  />
+  <button
+    class="flex bg-blue-500 p-2 size-[42px] rounded-full justify-center items-center"
+    (click)="submitValue()"
+  >
+    <span class="material-symbols-outlined">{{ btnIcon() }}</span>
+  </button>
+</div>

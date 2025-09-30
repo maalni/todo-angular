@@ -1,0 +1,29 @@
+@if (!isEditing) {
+  <div class="flex flex-1 flex-row rounded gap-2">
+    <button (click)="onCheck.emit(index())">
+      @if (item().checked) {
+        <span class="material-symbols-outlined">check_box</span>
+      } @else {
+        <span class="material-symbols-outlined">check_box_outline_blank</span>
+      }
+    </button>
+
+    <div class="flex flex-1 {{ item().checked ? 'line-through' : '' }}">
+      {{ item().content }}
+    </div>
+
+    <button (click)="this.isEditing = true">
+      <span class="material-symbols-outlined">edit</span>
+    </button>
+    <button (click)="onDelete.emit(index())">
+      <span class="material-symbols-outlined">delete</span>
+    </button>
+  </div>
+} @else {
+  <input-field
+    btnIcon="edit"
+    [initialValue]="item().content"
+    (onValue)="editItem($event)"
+    class="flex flex-row gap-2 flex-1"
+  />
+}
